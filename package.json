@@ -1,0 +1,39 @@
+{
+  "name": "atomy-q",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "dev:web": "pnpm --filter web dev",
+    "dev:api": "pnpm --filter api dev",
+    "docker:up": "bash scripts/docker-compose.sh up -d",
+    "docker:down": "bash scripts/docker-compose.sh down",
+    "docker:logs": "bash scripts/docker-compose.sh logs -f",
+    "docker:tools": "bash scripts/docker-compose.sh --profile tools up -d",
+    "setup": "cp -n .env.docker.example .env.docker && pnpm docker:up && pnpm install && cd apps/api && cp -n .env.example .env && composer install && php artisan key:generate --force && php artisan migrate",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "format": "prettier --write .",
+    "test": "turbo run test",
+    "test:api": "pnpm --filter api test",
+    "test:web": "pnpm --filter web test",
+    "test:e2e": "pnpm --filter web test:e2e",
+    "typecheck": "turbo run typecheck",
+    "check:workspace": "bash scripts/check-workspace.sh",
+    "api:docs": "pnpm --filter api openapi",
+    "generate:api": "pnpm api:docs && pnpm --filter @atomy-q/api-client generate",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "husky": "^9.0.0",
+    "lint-staged": "^15.0.0",
+    "orval": "^7.0.0",
+    "prettier": "^3.0.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.0.0"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,json,md,css}": "prettier --write",
+    "apps/api/**/*.php": "apps/api/vendor/bin/pint"
+  }
+}

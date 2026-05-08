@@ -1,0 +1,14 @@
+{
+    "Rfq": true,
+    "Quotation": true,
+    "Project": true,
+    "Vendor": true,
+    "Approval": true,
+    "EvidenceVault": true,
+    "Reporting": true,
+    "Metric": true,
+    "Ai": true,
+    "Billing": true,
+    "Auth": true,
+    "Admin": true
+}

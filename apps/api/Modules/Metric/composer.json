@@ -1,0 +1,28 @@
+{
+    "name": "nwidart/metric",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {}
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Metric\\": "app/",
+            "Modules\\Metric\\Database\\Factories\\": "database/factories/",
+            "Modules\\Metric\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\Metric\\Tests\\": "tests/"
+        }
+    }
+}

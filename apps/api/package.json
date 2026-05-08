@@ -1,0 +1,12 @@
+{
+    "name": "api",
+    "private": true,
+    "scripts": {
+        "dev": "php artisan serve --host=127.0.0.1 --port=8000",
+        "build": "composer validate --no-check-publish",
+        "lint": "vendor/bin/pint --test",
+        "test": "php artisan test",
+        "typecheck": "php artisan test --testsuite=Feature",
+        "openapi": "php artisan l5-swagger:generate"
+    }
+}

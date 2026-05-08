@@ -1,0 +1,28 @@
+{
+    "name": "nwidart/evidencevault",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {}
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\EvidenceVault\\": "app/",
+            "Modules\\EvidenceVault\\Database\\Factories\\": "database/factories/",
+            "Modules\\EvidenceVault\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\EvidenceVault\\Tests\\": "tests/"
+        }
+    }
+}
